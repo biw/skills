@@ -1,0 +1,6 @@
+interface:
+  display_name: "CLI-First Lookup"
+  short_description: "Look up information without taking over the desktop"
+  default_prompt: "Use $cli-first-lookup to find this information, checking for a suitable command-line tool before using browser or desktop controls."
+policy:
+  allow_implicit_invocation: true
