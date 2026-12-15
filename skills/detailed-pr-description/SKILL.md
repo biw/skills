@@ -28,6 +28,8 @@ Perform each requested outcome when combined. CLI access is never authorization 
 
 For draft/update work, load `assets/pr-body.md.tmpl` unless the repository has a stronger template. The body must stand alone without chat or local notes. Prefer high-signal context; add screenshots, rollout, migrations, flags, performance, accessibility, security, or release notes only when relevant. Remove an empty section only when it genuinely does not apply; use `Not applicable` when omitting it could hide an important review dimension.
 
+Before sharing a draft or publishing an update, check the entire body, including retained text, commands, output, links, and excerpts. Use repository-relative file paths. For commands that need the home directory, use `~` or `$HOME` with appropriate shell quoting. Remove credentials and private identifiers. Choose a safe excerpt from the diff and mark any necessary redactions explicitly.
+
 ## Quality bar
 
 - Ground claims in code, tests, docs, commits, or command output; distinguish facts from assumptions and judgment.

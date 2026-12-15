@@ -161,7 +161,7 @@ node scripts/review-run-log.mjs report --log "$REVIEW_RUN_LOG" \
   > .context/reviewer-usage-report.md
 ```
 
-Append `.context/reviewer-usage-report.md` verbatim as the final content of the user-facing workflow summary only after `report` succeeds. Do not manually recompute, reorder, reformat, or add prose around it. `report` fails rather than rendering a table when any reviewer has neither tokens nor duration; diagnose and repair that reviewer first. A successful report renders this exact Markdown column order, with `Estimated cost` immediately after `Total` and runtime-derived cumulative `Agent time` last:
+After `report` succeeds, append `.context/reviewer-usage-report.md` verbatim at the end of the private user summary. Omit the table from shared copies if it contains private details such as local paths, session IDs, or native handles. Do not manually recompute, reorder, reformat, or add prose around it. `report` fails rather than rendering a table when any reviewer has neither tokens nor duration; diagnose and repair that reviewer first. A successful report renders this exact Markdown column order, with `Estimated cost` immediately after `Total` and runtime-derived cumulative `Agent time` last:
 
 ```markdown
 | Reviewer    |   Input | Cached input | Output | Reasoning |   Total | Estimated cost | Agent time |

@@ -18,6 +18,7 @@ npx skills add biw/skills
 - [`audit-improve-seo`](./skills/audit-improve-seo/SKILL.md): audit and improve technical and on-page SEO, including metadata, indexability, structured data, and generated social images.
 - [`better-logging`](./skills/better-logging/SKILL.md): design durable operation outcome events so failures, latency, retries, and rollouts are queryable.
 - [`cli-first-lookup`](./skills/cli-first-lookup/SKILL.md): look up information with command-line tools or connected sources before taking control of a browser or desktop app.
+- [`cloudflare-cost-review`](./skills/cloudflare-cost-review/SKILL.md): review idle runtime, recurring work, configuration fan-out, and account-wide Cloudflare costs before deployment and after rollout.
 - [`conductor-setup`](./skills/conductor-setup/SKILL.md): configure `.conductor/settings.toml`, migrate legacy `conductor.json`, and set up local/cloud Conductor workspace scripts; invoke it as `$conductor-setup` in Codex.
 - [`detailed-pr-description`](./skills/detailed-pr-description/SKILL.md): assess test coverage or draft/update review-ready GitHub PR descriptions with change context, risks, follow-up work, and focused code references.
 - [`electron-flamegraph`](./skills/electron-flamegraph/SKILL.md): profile Electron main-process CPU usage and analyze `.cpuprofile` files.
