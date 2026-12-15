@@ -21,9 +21,20 @@ npx skills add biw/skills
 - [`conductor-setup`](./skills/conductor-setup/SKILL.md): configure `.conductor/settings.toml`, migrate legacy `conductor.json`, and set up local/cloud Conductor workspace scripts; invoke it as `$conductor-setup` in Codex.
 - [`detailed-pr-description`](./skills/detailed-pr-description/SKILL.md): assess test coverage or draft/update review-ready GitHub PR descriptions with change context, risks, follow-up work, and focused code references.
 - [`electron-flamegraph`](./skills/electron-flamegraph/SKILL.md): profile Electron main-process CPU usage and analyze `.cpuprofile` files.
+- [`git-worktree`](./skills/git-worktree/SKILL.md): create or reuse an isolated Git worktree for a coding task, apply repository setup, and run dev servers on request.
 - [`local-browser`](./skills/local-browser/SKILL.md): share Chromium across local coding agents with separate task state, task deadlines, and automatic browser cleanup.
 - [`review-fix-address-bots`](./skills/review-fix-address-bots/SKILL.md): compare five persistent GPT-5.6 reviews by default: one Sol, one Terra, and three Luna (or a requested cohort); resolve findings through bounded critique and close GitHub review-bot feedback loops.
 - [`setup-cloudflare-pr-previews`](./skills/setup-cloudflare-pr-previews/SKILL.md): set up, audit, or repair Cloudflare Workers PR previews with aliased URLs, branch-isolated D1 databases, migrations, binding injection, stable environments, and PR-close cleanup.
+
+## Git worktrees in Codex and Claude Code
+
+To make the skill available globally in both agents, run this once from the root of this repository.
+
+```sh
+npx skills add . --skill git-worktree --agent codex claude-code --global --yes
+```
+
+The agent can select the skill on the first coding request, or you can invoke `$git-worktree` in Codex or `/git-worktree` in Claude Code. New tasks use `~/worktrees/<repo>/<task>` on `biw/<task>`. Existing worktrees, follow-ups, and read-only questions stay in place. The skill works in any local Git repository and honors Conductor settings when present.
 
 ## Browser skill validation
 
