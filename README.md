@@ -34,9 +34,11 @@ To make the skill available globally in both agents, run this once from the root
 npx skills add . --skill git-worktree --agent codex claude-code --global --yes
 ```
 
-The agent can select the skill on the first coding request, or you can invoke `$git-worktree` in Codex or `/git-worktree` in Claude Code. Existing worktrees, follow-ups, and read-only questions stay in place.
+The agent can select the skill on the first coding request, or you can invoke `$git-worktree` in Codex or `/git-worktree` in Claude Code. It reuses the current task's worktree and leaves read-only questions in place.
 
-New tasks use `~/worktrees/<repo>/<task>` on branch `<github_username>/<task>`. The skill gets your login from the GitHub CLI or a connected GitHub account. If it can't identify your account, it asks for your username. It works in any local Git repository and honors Conductor settings when present.
+Codex uses its native worktree tools when available and chooses the checkout location. If you already used `/worktree`, the skill continues there. Claude Code and sessions without those tools use Git directly under `~/worktrees/<repo>/<task>`.
+
+New branches default to `<github_username>/<task>`. The skill gets your login from the GitHub CLI or a connected GitHub account and asks if it can't identify you. It honors optional Conductor settings, skips setup steps already completed, and starts the dev server only on request.
 
 ## Browser skill validation
 
