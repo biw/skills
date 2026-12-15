@@ -12,6 +12,7 @@ Execute these phases in order. The primary agent alone owns judgment, edits, com
 - Reviewers are advisory and strictly read-only. They may inspect files, diffs, history, tests, and existing output, but must not modify files or Git/PR state; run tests, builds, package scripts, generators, or arbitrary repository commands; or delegate implementation.
 - Include this boundary in every reviewer prompt: “Operate in read-only mode. You are advisory only. Never modify the workspace or Git/PR state, and never commit or push. Return findings and critique to the primary agent, who makes the final decision.”
 - Preserve unrelated user changes. Never use reset, automatic stashing, broad staging, history rewriting, or checkpoint commits to clear a dirty tree.
+- In externally shared reports and PR replies, use repository-relative paths and reviewer labels such as `sol-1`. Omit local log paths, raw session IDs, and native handles. Check copied output and attachments too. Keep exact identifiers in the private run log and session ledger.
 - Logging is observational. If it fails, report the failure and continue the safe workflow; never change code, judgment, Git/PR state, or loop limits for telemetry.
 - Treat `scripts/review-run-log.mjs` as an opaque executable. Never read its source during this workflow. Invoke its documented commands and use `templates`, `--help`, and the Markdown references; inspect or change its source only when the user explicitly asks to debug or modify the helper.
 
@@ -124,7 +125,9 @@ Always attempt `finish`, even for a blocked/failed run, using event-derived revi
 
 Run `diagnose-codex-usage` when a reviewer lacks both tokens and an exact duration. Repair a recoverable session or ledger mismatch, but do not relaunch an exhausted reviewer solely to fill telemetry. Generate the usage section with `report` only when its telemetry gate passes. Otherwise omit the generated table and report the excluded reviewer plus completed-reviewer coverage without inventing values. Treat model comparisons as one-run observations.
 
-Report the applied cohort/controls, persistent sessions and continuity/retries, exhausted reviewers, log path and derived invocation/round/usage coverage, shared/unique findings and model comparison, base SHA/integration/conflicts, all finding dispositions, remediation rounds and disagreements, validation per push, commits/PR, bot-loop outcomes, and remaining blockers. `report` refuses an incomplete-telemetry cohort, so append its table verbatim only after it succeeds. Do not add pricing or telemetry caveats. Keep `Estimated cost` immediately after `Total` and `Agent time` last; put nothing after it.
+Report the applied cohort/controls, persistent sessions and continuity/retries, exhausted reviewers, derived invocation/round/usage coverage, shared/unique findings and model comparison, base SHA/integration/conflicts, all finding dispositions, remediation rounds and disagreements, validation per push, commits/PR, bot-loop outcomes, and remaining blockers. Include the log path only in the private user summary.
+
+Append the usage table verbatim only after `report` succeeds. If the table contains private details, omit it from the shared copy. Do not add pricing or telemetry caveats. Keep `Estimated cost` immediately after `Total` and `Agent time` last. End with the table when included.
 
 ## Resources
 

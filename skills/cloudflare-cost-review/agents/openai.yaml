@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cloudflare Cost Review"
+  short_description: "Check idle costs, fan-out, and rollout usage"
+  default_prompt: "Use $cloudflare-cost-review to review this Cloudflare workload for idle costs and account-wide budget fit, then verify the affected meters."
+policy:
+  allow_implicit_invocation: true
