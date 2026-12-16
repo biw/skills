@@ -23,6 +23,7 @@ npx skills add biw/skills
 - [`detailed-pr-description`](./skills/detailed-pr-description/SKILL.md): assess test coverage or draft/update review-ready GitHub PR descriptions with change context, risks, follow-up work, and focused code references.
 - [`electron-flamegraph`](./skills/electron-flamegraph/SKILL.md): profile Electron main-process CPU usage and analyze `.cpuprofile` files.
 - [`git-worktree`](./skills/git-worktree/SKILL.md): create or reuse an isolated Git worktree for a coding task, apply repository setup, and run dev servers on request.
+- [`jelly-splash-level-design`](./skills/jelly-splash-level-design/SKILL.md) applies the Jelly Splash GDC talk to difficulty curves, near wins, move choices and last-turn comebacks.
 - [`local-browser`](./skills/local-browser/SKILL.md): share Chromium across local coding agents with separate task state, task deadlines, and automatic browser cleanup.
 - [`review-fix-address-bots`](./skills/review-fix-address-bots/SKILL.md): compare five persistent GPT-5.6 reviews by default: one Sol, one Terra, and three Luna (or a requested cohort); resolve findings through bounded critique and close GitHub review-bot feedback loops.
 - [`setup-cloudflare-pr-previews`](./skills/setup-cloudflare-pr-previews/SKILL.md): set up, audit, or repair Cloudflare Workers PR previews with aliased URLs, branch-isolated D1 databases, migrations, binding injection, stable environments, and PR-close cleanup.
