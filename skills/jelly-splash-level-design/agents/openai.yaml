@@ -1,0 +1,6 @@
+interface:
+  display_name: "Jelly Splash Level Design"
+  short_description: "Tune difficulty, near wins, move choices and luck"
+  default_prompt: "Use $jelly-splash-level-design to tune this level sequence using the GDC talk’s difficulty rhythm, FUUU factor, choice pacing and comeback tests."
+policy:
+  allow_implicit_invocation: true
