@@ -5,12 +5,12 @@ import test from "node:test";
 
 const script = resolve(
   import.meta.dirname,
-  "../../skills/jelly-splash-level-design/scripts/review.py",
+  "../../skills/jelly-splash-level-design/scripts/review.mjs",
 );
 const header = "level,journey,attempts,near_losses,result";
 
 function run(input, ...args) {
-  const result = spawnSync("python3", [script, ...args, "-"], { encoding: "utf8", input });
+  const result = spawnSync(process.execPath, [script, ...args, "-"], { encoding: "utf8", input });
   assert.ifError(result.error);
   return result;
 }
@@ -67,4 +67,38 @@ test("reject duplicate journeys, wins counted as losses and impossible choices",
     assert.equal(result.status, 2);
     assert.equal(result.stdout, "");
   }
+});
+
+test("read CSV with a BOM, CRLF, escaped quotes and multiline fields", () => {
+  const [level] = review(
+    `\uFEFF${header}\r\n"Lab, ""West""","multi\r\nline",2,1,won\r\n\r\n"Lab, ""West""",other,3,1,won`,
+    "--reference=2.5",
+  );
+  assert.equal(level.level, 'Lab, "West"');
+  assert.equal(level.entrants, 2);
+  assert.equal(level.median_attempts_to_win, 2.5);
+  assert.equal(level.fuuu, 2.5);
+  assert.equal(level.review, "at_or_below_reference");
+
+  const malformed = run(`${header}\r\n"Lab","multi\r\nline"oops,2,1,won`);
+  assert.equal(malformed.status, 2);
+  assert.equal(malformed.stdout, "");
+  assert.match(malformed.stderr, /line 3/);
+});
+
+test("preserve large CSV counts in the emitted JSON", () => {
+  const { status, stdout, stderr } = run(`${header}\nA,a,9007199254740993,1,won`);
+  assert.equal(status, 0, stderr);
+  assert.match(stdout, /"observed_attempts": 9007199254740993,/);
+  assert.match(stdout, /"observed_losses": 9007199254740992,/);
+});
+
+test("round reported metrics to even and compare the unrounded FUUU to the reference", () => {
+  const [lossRate, fuuu] = review(
+    `${header}\nA,a,10,0,won\nA,b,10,0,won\nA,c,12,0,won\nB,a,33,32,won`,
+    "--reference=1.0312",
+  );
+  assert.equal(lossRate.attempt_loss_pct, 90.62);
+  assert.equal(fuuu.fuuu, 1.0312);
+  assert.equal(fuuu.review, "above_reference");
 });

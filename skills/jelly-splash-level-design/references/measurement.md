@@ -23,11 +23,11 @@ Keep the test fixed across builds. Review a sample of replays near the boundary.
 
 ## Run a local check
 
-[review.py](../scripts/review.py) uses only the Python standard library. Run from the skill folder or supply the full script path. Both inputs are optional individually. The command writes JSON to standard output. Use pseudonymous journey IDs.
+[review.mjs](../scripts/review.mjs) runs on Node.js 22 or later with no package dependencies. Run from the skill folder or supply the full script path. Provide at least one CSV. Use `-` for standard input with either input. The command writes JSON to standard output. Use pseudonymous journey IDs.
 
 ```sh
-python3 scripts/review.py journeys.csv --turns boards.csv --reference 10
-python3 scripts/review.py --turns boards.csv
+node scripts/review.mjs journeys.csv --turns boards.csv --reference 10
+node scripts/review.mjs --turns boards.csv
 ```
 
 Sample `journeys.csv` uses the two figures in the talk and one constructed case. Each row represents a journey. `attempts` includes the winning attempt if present. `near_losses` excludes wins and unresolved attempts. `result` is `won`, `left` or `open`. Optional `role` records the design intent. Optional `build` and `cohort` distinguish comparable groups in both files.
